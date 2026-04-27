@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Phishing Awareness Simulator</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body {
+      font-family: Arial;
+      text-align: center;
+      margin-top: 60px;
+      background: #f4f4f4;
+    }
+
+    .box {
+      background: white;
+      padding: 20px;
+      margin: auto;
+      width: 90%;
+      max-width: 350px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px #ccc;
+    }
+
+    input {
+      width: 90%;
+      padding: 10px;
+      margin: 8px 0;
+    }
+
+    button {
+      padding: 10px 20px;
+      background: red;
+      color: white;
+      border: none;
+      cursor: pointer;
+    }
+
+    #result {
+      margin-top: 20px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+<div class="box">
+  <h2>🔐 Login (Demo)</h2>
+  <p style="color:red;">⚠️ This is a training simulation. No data is stored.</p>
+
+  <input type="text" id="user" placeholder="Username">
+  <input type="password" id="pass" placeholder="Password">
+
+  <button onclick="simulate()">Login</button>
+
+  <div id="result"></div>
+</div>
+
+<script>
+function simulate() {
+  let u = document.getElementById("user").value;
+  let p = document.getElementById("pass").value;
+
+  document.getElementById("result").innerHTML =
+    "⚠️ ALERT!<br><br>" +
+    "In a real phishing attack, this data could be stolen.<br><br>" +
+    "Username entered: <b>" + u + "</b><br>" +
+    "Password entered: <b>" + "*".repeat(p.length) + "</b><br><br>" +
+    "👉 But in this demo, everything is saved or sent anywhere.";
+}
+</script>
+
+</body>
+</html>
